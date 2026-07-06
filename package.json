@@ -1,0 +1,24 @@
+{
+  "name": "beast-mode-study-tracker",
+  "version": "1.0.0",
+  "description": "Pomodoro + daily goal + distraction tracking Android study app",
+  "main": "index.js",
+  "scripts": {
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "test": "echo \"no tests\" && exit 0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/local-notifications": "^8.2.0",
+    "chart.js": "^4.5.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.1"
+  }
+}

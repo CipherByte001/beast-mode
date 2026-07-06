@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>BEAST MODE — Study Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="cover">
+    <div class="cover-top">
+      <div class="brand">
+        <span class="brand-mark">BEAST<b>MODE</b></span>
+        <span class="brand-sub" id="todayDateLabel">Sunday, 5 July</span>
+      </div>
+      <div class="cover-actions">
+        <div class="streak-chip" id="streakChip">
+          <svg viewBox="0 0 24 24"><path d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1-1-2-1-3 2 1 3 3 3 6a5 5 0 0 1-10 0c0-5 3-6 5-11Z"/></svg>
+          <span id="streakNum">0</span>
+        </div>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V19a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 17.58a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 13 1.65 1.65 0 0 0 3.17 12H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 7 1.65 1.65 0 0 0 4.27 5.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 2.68 1.65 1.65 0 0 0 10.51 1H10a2 2 0 0 1 4 0v.09c0 .69.39 1.32 1 1.51.36.15.77.09 1.09-.14l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 18.6 7c.15.36.48.63.87.73.12.03.25.05.38.05H19.4a2 2 0 0 1 0 4h-.09c-.13 0-.26.02-.38.05-.39.1-.72.37-.87.73Z" fill="none" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TAB PANELS ===== -->
+  <main class="page">
+
+    <!-- ---------- TODAY ---------- -->
+    <section id="view-today" class="view active">
+
+      <div class="panel-card dial-card">
+        <div class="dial-wrap">
+          <svg class="dial-svg" viewBox="0 0 220 220">
+            <circle class="ring-track" cx="110" cy="110" r="96"/>
+            <circle class="ring-track inner" cx="110" cy="110" r="72"/>
+            <circle class="ring-progress goal-ring" id="goalRing" cx="110" cy="110" r="96"/>
+            <circle class="ring-progress beast-ring" id="beastRing" cx="110" cy="110" r="72"/>
+          </svg>
+          <div class="dial-center">
+            <div class="dial-time" id="totalStudiedLabel">0h 0m</div>
+            <div class="dial-sub">studied today</div>
+          </div>
+        </div>
+        <div class="dial-legend">
+          <div class="legend-row"><span class="dot goal-dot"></span> Goal — <b id="goalProgressLabel">0 / 6h</b></div>
+          <div class="legend-row"><span class="dot beast-dot"></span> Beast — <b id="beastProgressLabel">0 / 3h clean</b></div>
+        </div>
+      </div>
+
+      <button class="start-btn" id="startFocusBtn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg>
+        Start Focus Session
+      </button>
+
+      <div class="block" data-block="morning">
+        <div class="block-head">
+          <svg viewBox="0 0 24 24"><path d="M12 3v4M4.2 10.2l1.8 1.8M19.8 10.2l-1.8 1.8M2 18h20M6 18a6 6 0 0 1 12 0"/></svg>
+          <span>Morning</span>
+          <span class="block-total" id="totalMorning">0m</span>
+        </div>
+        <div class="block-list" id="listMorning"><div class="empty-mini">Nothing logged yet</div></div>
+      </div>
+
+      <div class="block" data-block="noon">
+        <div class="block-head">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+          <span>Noon</span>
+          <span class="block-total" id="totalNoon">0m</span>
+        </div>
+        <div class="block-list" id="listNoon"><div class="empty-mini">Nothing logged yet</div></div>
+      </div>
+
+      <div class="block" data-block="night">
+        <div class="block-head">
+          <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          <span>Night</span>
+          <span class="block-total" id="totalNight">0m</span>
+        </div>
+        <div class="block-list" id="listNight"><div class="empty-mini">Nothing logged yet</div></div>
+      </div>
+
+    </section>
+
+    <!-- ---------- STATS ---------- -->
+    <section id="view-stats" class="view">
+
+      <div class="panel-card streak-card">
+        <svg viewBox="0 0 24 24" class="streak-flame"><path d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1-1-2-1-3 2 1 3 3 3 6a5 5 0 0 1-10 0c0-5 3-6 5-11Z"/></svg>
+        <div>
+          <div class="streak-big" id="streakBig">0 days</div>
+          <div class="streak-caption">consecutive days you hit your goal</div>
+        </div>
+      </div>
+
+      <div class="week-switch">
+        <button class="chip-btn" id="prevWeekBtn">‹</button>
+        <span id="weekLabel">This week</span>
+        <button class="chip-btn" id="nextWeekBtn">›</button>
+      </div>
+
+      <div class="panel-card chart-card">
+        <div class="chart-title">hours per day</div>
+        <div class="chart-box"><canvas id="weekBarChart"></canvas></div>
+      </div>
+
+      <div class="panel-card chart-card">
+        <div class="chart-title">time by category</div>
+        <div class="chart-box"><canvas id="catPieChart"></canvas></div>
+        <div class="legend" id="pieLegend"></div>
+      </div>
+
+      <div class="panel-card chart-card">
+        <div class="chart-title">consistency — last 18 weeks</div>
+        <div class="heatmap-scroll"><svg id="heatmapSvg"></svg></div>
+        <div class="heatmap-scale">
+          <span>less</span>
+          <span class="hm-swatch" data-level="0"></span>
+          <span class="hm-swatch" data-level="1"></span>
+          <span class="hm-swatch" data-level="2"></span>
+          <span class="hm-swatch" data-level="3"></span>
+          <span class="hm-swatch" data-level="4"></span>
+          <span>more</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ---------- EXAMS ---------- -->
+    <section id="view-exams" class="view">
+      <button class="start-btn ghost-btn" id="addExamBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add exam / deadline
+      </button>
+      <div class="block-list" id="examsList"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="tabbar">
+    <button class="tab active" data-view="today">
+      <svg viewBox="0 0 24 24"><path d="M12 2 3 7v13h6v-7h6v7h6V7l-9-5Z"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="tab" data-view="stats">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M11 20V4M18 20v-7"/></svg>
+      <span>Stats</span>
+    </button>
+    <button class="tab" data-view="exams">
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+      <span>Exams</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ===== SESSION SETUP SHEET ===== -->
+<div class="sheet-overlay" id="setupOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">New focus session</div>
+
+    <label class="field-label">Topic</label>
+    <input type="text" id="topicInput" class="text-input" placeholder="e.g. Thermodynamics Ch.4" autocomplete="off">
+
+    <label class="field-label">Category</label>
+    <div class="chip-row" id="catChipRow"></div>
+
+    <div class="dual-field">
+      <div>
+        <label class="field-label">Work (min)</label>
+        <input type="number" id="workMinInput" class="text-input" value="50">
+      </div>
+      <div>
+        <label class="field-label">Break (min)</label>
+        <input type="number" id="breakMinInput" class="text-input" value="10">
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="cancelSetupBtn">Cancel</button>
+      <button class="btn-solid" id="beginSessionBtn">Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FULLSCREEN FOCUS SESSION ===== -->
+<div class="focus-overlay" id="focusOverlay">
+  <div class="focus-top">
+    <button class="icon-btn ghost" id="soundToggleBtn">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 6v12M20 10v4"/></svg>
+    </button>
+    <div class="focus-topic" id="focusTopicLabel">Topic</div>
+    <button class="icon-btn ghost" id="stopSessionBtn">
+      <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+    </button>
+  </div>
+
+  <div class="sound-panel" id="soundPanel">
+    <div class="sound-title">Ambient focus tone</div>
+    <div class="sound-opts">
+      <button class="sound-opt" data-tone="off">Off</button>
+      <button class="sound-opt" data-tone="40">40Hz Beat</button>
+      <button class="sound-opt" data-tone="brown">Brown Noise</button>
+    </div>
+    <input type="range" id="soundVolume" min="0" max="100" value="35">
+  </div>
+
+  <div class="focus-center">
+    <svg class="focus-ring-svg" viewBox="0 0 260 260">
+      <circle class="ring-track" cx="130" cy="130" r="112"/>
+      <circle class="ring-progress" id="focusRingProgress" cx="130" cy="130" r="112"/>
+    </svg>
+    <div class="focus-time" id="focusTimeLabel">50:00</div>
+    <div class="focus-cat" id="focusCatLabel">Coursework</div>
+  </div>
+
+  <button class="distract-btn" id="distractBtn">
+    <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+    I got distracted
+    <span class="distract-count" id="distractCount">0</span>
+  </button>
+
+  <div class="focus-bottom">
+    <button class="btn-ghost light" id="pauseResumeBtn">Pause</button>
+  </div>
+</div>
+
+<!-- ===== MOTIVATION INTERRUPT ===== -->
+<div class="focus-overlay motivate-overlay" id="motivateOverlay">
+  <svg class="motivate-flame" viewBox="0 0 24 24"><path d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1-1-2-1-3 2 1 3 3 3 6a5 5 0 0 1-10 0c0-5 3-6 5-11Z"/></svg>
+  <div class="motivate-text" id="motivateText">Quote</div>
+  <div class="motivate-actions">
+    <button class="btn-solid wide" id="keepGoingBtn">Keep going</button>
+    <button class="btn-ghost light" id="endAnywayBtn">End session anyway</button>
+  </div>
+</div>
+
+<!-- ===== SESSION COMPLETE ===== -->
+<div class="focus-overlay complete-overlay" id="completeOverlay">
+  <svg class="complete-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+  <div class="complete-title">Session logged</div>
+  <div class="complete-sub" id="completeSummary">50 min · Coursework</div>
+  <div class="complete-actions">
+    <button class="btn-solid wide" id="startBreakBtn">Start break</button>
+    <button class="btn-ghost light" id="doneForNowBtn">Done for now</button>
+  </div>
+</div>
+
+<!-- ===== EXAM ADD SHEET ===== -->
+<div class="sheet-overlay" id="examOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Exam / deadline</div>
+
+    <label class="field-label">Name</label>
+    <input type="text" id="examNameInput" class="text-input" placeholder="e.g. CT Exam — Circuits">
+
+    <label class="field-label">Date</label>
+    <input type="date" id="examDateInput" class="text-input">
+
+    <label class="field-label">Remind me</label>
+    <div class="chip-row" id="notifyChipRow">
+      <button class="chip" data-days="0">Off</button>
+      <button class="chip" data-days="1">1 day before</button>
+      <button class="chip" data-days="3">3 days before</button>
+      <button class="chip" data-days="7">1 week before</button>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="cancelExamBtn">Cancel</button>
+      <button class="btn-solid" id="saveExamBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS SHEET ===== -->
+<div class="sheet-overlay" id="settingsOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Settings</div>
+
+    <label class="field-label">Daily study goal (hours)</label>
+    <input type="number" id="goalHoursInput" class="text-input" value="6" step="0.5">
+
+    <label class="field-label">Beast mode — distraction-free hours needed</label>
+    <input type="number" id="beastHoursInput" class="text-input" value="3" step="0.5">
+
+    <div class="dual-field">
+      <div>
+        <label class="field-label">Default work (min)</label>
+        <input type="number" id="defWorkInput" class="text-input" value="50">
+      </div>
+      <div>
+        <label class="field-label">Default break (min)</label>
+        <input type="number" id="defBreakInput" class="text-input" value="10">
+      </div>
+    </div>
+
+    <label class="field-label">Categories</label>
+    <div class="cat-editor" id="catEditor"></div>
+    <button class="btn-ghost small" id="addCatBtn">+ Add category</button>
+
+    <div class="sheet-actions">
+      <button class="btn-ghost danger" id="resetDataBtn">Reset all data</button>
+      <button class="btn-solid" id="saveSettingsBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="lib/chart.min.js"></script>
+<script src="lib/capacitor-core.js"></script>
+<script>
+  // Bridge trick: if the app is running inside the real native Capacitor
+  // shell, window.Capacitor already exists and is authoritative — point
+  // capacitorExports at it so plugins below register against the *real*
+  // native bridge instead of the bundled web-only fallback.
+  window.capacitorExports = window.Capacitor || window.capacitorExports;
+  window.Capacitor = window.capacitorExports;
+</script>
+<script src="lib/capacitor-local-notifications.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

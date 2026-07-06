@@ -1,0 +1,10 @@
+{
+  "appId": "com.yourname.beastmode",
+  "appName": "Beast Mode",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0B0D10",
+  "android": {
+    "backgroundColor": "#0B0D10"
+  }
+}
